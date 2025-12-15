@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Particle System - Hand Gesture Control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 3D Canvas -->
+    <canvas id="canvas3d"></canvas>
+    
+    <!-- Video for hand tracking (hidden) -->
+    <video id="videoElement" autoplay playsinline style="display: none;"></video>
+    
+    <!-- UI Overlay -->
+    <div class="ui-overlay">
+        <div class="controls-panel">
+            <h1>🎨 Gesture-Controlled Particles</h1>
+            
+            <div class="status-section">
+                <div class="status-indicator" id="cameraStatus">
+                    <span class="dot"></span>
+                    <span>Camera: Initializing...</span>
+                </div>
+                <div class="status-indicator" id="handStatus">
+                    <span class="dot inactive"></span>
+                    <span>Hand: Not Detected</span>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>✋ Gesture Controls</h3>
+                <div class="gesture-list">
+                    <div class="gesture-item">
+                        <span class="gesture-icon">✊</span>
+                        <div>
+                            <strong>Closed Fist</strong>
+                            <p>Expand particles</p>
+                        </div>
+                    </div>
+                    <div class="gesture-item">
+                        <span class="gesture-icon">🖐️</span>
+                        <div>
+                            <strong>Open Palm</strong>
+                            <p>Change colors</p>
+                        </div>
+                    </div>
+                    <div class="gesture-item">
+                        <span class="gesture-icon">✌️</span>
+                        <div>
+                            <strong>Peace Sign</strong>
+                            <p>Switch to Hearts</p>
+                        </div>
+                    </div>
+                    <div class="gesture-item">
+                        <span class="gesture-icon">🤟</span>
+                        <div>
+                            <strong>Three Fingers</strong>
+                            <p>Switch to Saturn</p>
+                        </div>
+                    </div>
+                    <div class="gesture-item">
+                        <span class="gesture-icon">🖖</span>
+                        <div>
+                            <strong>Four Fingers</strong>
+                            <p>Switch to Flowers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <div class="stat-item">
+                    <span>Particles:</span>
+                    <strong id="particleCount">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>FPS:</span>
+                    <strong id="fpsCounter">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Template:</span>
+                    <strong id="currentTemplate">Default</strong>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mini video preview -->
+        <div class="video-preview">
+            <canvas id="handCanvas"></canvas>
+            <p class="preview-label">Hand Tracking</p>
+        </div>
+    </div>
+    
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
